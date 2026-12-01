@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: cinemex-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root1234
+      MYSQL_DATABASE: cinemex
+      MYSQL_USER: cinemex_user
+      MYSQL_PASSWORD: cinemex1234
+      TZ: America/Mexico_City
+    ports:
+      - "3307:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - cinemex-datos:/var/lib/mysql
+      # MySQL ejecuta estos scripts solo la primera vez que se crea el volumen
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+
+volumes:
+  cinemex-datos:

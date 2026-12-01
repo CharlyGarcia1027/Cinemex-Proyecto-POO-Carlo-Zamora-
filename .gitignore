@@ -1,0 +1,18 @@
+# Credenciales: nunca se suben
+config.properties
+.env
+
+# Maven
+target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Otros
+*.log
+.DS_Store
