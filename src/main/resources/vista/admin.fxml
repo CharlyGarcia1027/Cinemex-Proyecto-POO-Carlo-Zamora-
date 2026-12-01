@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="18" right="24" bottom="18" left="24"/>
+    </padding>
+
+    <Label text="Administración" styleClass="titulo-vista"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Películas">
+            <fx:include source="admin_peliculas.fxml"/>
+        </Tab>
+        <Tab text="Cines">
+            <fx:include source="admin_cines.fxml"/>
+        </Tab>
+        <Tab text="Salas">
+            <fx:include source="admin_salas.fxml"/>
+        </Tab>
+        <Tab text="Funciones">
+            <fx:include source="admin_funciones.fxml"/>
+        </Tab>
+    </TabPane>
+</VBox>

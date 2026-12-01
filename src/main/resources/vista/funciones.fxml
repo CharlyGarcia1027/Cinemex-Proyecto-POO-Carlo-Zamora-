@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mx.cinemex.controlador.FuncionesController">
+    <padding>
+        <Insets top="18" right="24" bottom="18" left="24"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="« Volver" styleClass="boton-secundario" onAction="#volver"/>
+        <Label fx:id="lblPelicula" styleClass="titulo-vista"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Cine:"/>
+        <ComboBox fx:id="cmbCine" promptText="Selecciona un cine" prefWidth="300"/>
+        <ProgressIndicator fx:id="indicador" prefWidth="24" prefHeight="24" visible="false"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" wrapText="true"/>
+
+    <TableView fx:id="tablaFunciones" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="130"/>
+            <TableColumn fx:id="colHora" text="Hora" prefWidth="90"/>
+            <TableColumn fx:id="colSala" text="Sala" prefWidth="140"/>
+            <TableColumn fx:id="colTipo" text="Tipo de sala" prefWidth="140"/>
+            <TableColumn fx:id="colPrecio" text="Precio base" prefWidth="120"/>
+        </columns>
+        <placeholder>
+            <Label text="Elige un cine para ver las funciones disponibles"/>
+        </placeholder>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button fx:id="btnAsientos" text="Seleccionar asientos" styleClass="boton-primario"
+                onAction="#seleccionarAsientos" disable="true"/>
+    </HBox>
+</VBox>

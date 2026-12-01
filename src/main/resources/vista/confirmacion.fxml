@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mx.cinemex.controlador.ConfirmacionController">
+    <padding>
+        <Insets top="18" right="24" bottom="18" left="24"/>
+    </padding>
+
+    <Label text="¡Compra confirmada!" styleClass="titulo-vista"/>
+    <Label fx:id="lblResumen" styleClass="subtitulo" wrapText="true"/>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+        <FlowPane fx:id="panelBoletos" hgap="16" vgap="16">
+            <padding>
+                <Insets top="6" right="6" bottom="6" left="6"/>
+            </padding>
+        </FlowPane>
+    </ScrollPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Ver mis compras" styleClass="boton-secundario" onAction="#verMisCompras"/>
+        <Button text="Ir a la cartelera" styleClass="boton-primario" onAction="#irCartelera"/>
+    </HBox>
+</VBox>

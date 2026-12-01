@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mx.cinemex.controlador.MisComprasController">
+    <padding>
+        <Insets top="18" right="24" bottom="18" left="24"/>
+    </padding>
+
+    <Label text="Mis compras" styleClass="titulo-vista"/>
+    <Label fx:id="lblMensaje" wrapText="true"/>
+
+    <TableView fx:id="tablaCompras" prefHeight="230" minHeight="150">
+        <columns>
+            <TableColumn fx:id="colNumero" text="No." prefWidth="70"/>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="160"/>
+            <TableColumn fx:id="colPelicula" text="Película" prefWidth="300"/>
+            <TableColumn fx:id="colBoletos" text="Boletos" prefWidth="80"/>
+            <TableColumn fx:id="colTotal" text="Total" prefWidth="110"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+        </columns>
+        <placeholder>
+            <Label text="Todavía no has realizado compras"/>
+        </placeholder>
+    </TableView>
+
+    <Label text="Boletos de la compra seleccionada" styleClass="subtitulo"/>
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+        <FlowPane fx:id="panelBoletos" hgap="16" vgap="16">
+            <padding>
+                <Insets top="6" right="6" bottom="6" left="6"/>
+            </padding>
+        </FlowPane>
+    </ScrollPane>
+</VBox>

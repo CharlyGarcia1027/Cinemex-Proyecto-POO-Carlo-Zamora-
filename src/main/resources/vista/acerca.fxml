@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mx.cinemex.controlador.AcercaDeController">
+    <padding>
+        <Insets top="24" right="32" bottom="24" left="32"/>
+    </padding>
+
+    <Label text="Acerca de" styleClass="titulo-vista"/>
+
+    <VBox spacing="6" styleClass="panel">
+        <Label text="Clon de Cinemex - Proyecto final de Programación Orientada a Objetos"
+               style="-fx-font-weight: bold;"/>
+        <Label text="Alumno: Carlo Aram Zamora García   ·   Matrícula 261718-0"/>
+        <Label text="Profesor: Emmanuel Lopez Guerrero"/>
+        <Label text="Hecho con Java, JavaFX, Maven y MySQL."/>
+    </VBox>
+
+    <VBox spacing="10" styleClass="panel">
+        <Label text="Catálogo de películas" style="-fx-font-weight: bold;"/>
+        <ImageView fx:id="imgLogoTmdb" fitHeight="40" preserveRatio="true"/>
+        <Label fx:id="lblAtribucion" wrapText="true"/>
+    </VBox>
+</VBox>

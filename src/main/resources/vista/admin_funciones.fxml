@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mx.cinemex.controlador.AdminFuncionesController">
+    <padding>
+        <Insets top="12" right="0" bottom="0" left="0"/>
+    </padding>
+
+    <TableView fx:id="tabla" HBox.hgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colPelicula" text="Película" prefWidth="200"/>
+            <TableColumn fx:id="colCine" text="Cine" prefWidth="150"/>
+            <TableColumn fx:id="colSala" text="Sala" prefWidth="80"/>
+            <TableColumn fx:id="colFechaHora" text="Fecha y hora" prefWidth="130"/>
+            <TableColumn fx:id="colPrecio" text="Precio" prefWidth="80"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+    <VBox spacing="6" prefWidth="330" minWidth="330" styleClass="panel">
+        <Label text="Datos de la función" style="-fx-font-weight: bold;"/>
+        <Label text="Película"/>
+        <ComboBox fx:id="cmbPelicula" maxWidth="Infinity"/>
+        <Label text="Cine"/>
+        <ComboBox fx:id="cmbCine" maxWidth="Infinity"/>
+        <Label text="Sala"/>
+        <ComboBox fx:id="cmbSala" maxWidth="Infinity"/>
+        <Label text="Fecha"/>
+        <DatePicker fx:id="dpFecha" maxWidth="Infinity"/>
+        <Label text="Hora (HH:mm, formato de 24 horas)"/>
+        <TextField fx:id="txtHora" promptText="18:30"/>
+        <Label text="Precio base (MXN)"/>
+        <TextField fx:id="txtPrecio" promptText="85.00"/>
+        <CheckBox fx:id="chkDisponible" text="Habilitada para la venta" selected="true"/>
+        <Label fx:id="lblMensaje" wrapText="true"/>
+        <HBox spacing="8">
+            <Button text="Nueva" styleClass="boton-secundario" onAction="#nueva"/>
+            <Button text="Guardar" styleClass="boton-primario" onAction="#guardar"/>
+            <Button fx:id="btnEliminar" text="Eliminar" styleClass="boton-secundario" onAction="#eliminar" disable="true"/>
+        </HBox>
+    </VBox>
+</HBox>

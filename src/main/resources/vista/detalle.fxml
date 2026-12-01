@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="mx.cinemex.controlador.DetalleController">
+    <VBox spacing="14">
+        <padding>
+            <Insets top="18" right="24" bottom="18" left="24"/>
+        </padding>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="« Volver" styleClass="boton-secundario" onAction="#volver"/>
+            <ProgressIndicator fx:id="indicador" prefWidth="24" prefHeight="24"/>
+        </HBox>
+
+        <HBox spacing="24" styleClass="panel">
+            <StackPane prefWidth="300" prefHeight="450" minWidth="300" minHeight="450" styleClass="poster-vacio">
+                <Label text="Sin póster"/>
+                <ImageView fx:id="imgPoster" fitWidth="300" fitHeight="450" preserveRatio="true"/>
+            </StackPane>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label fx:id="lblTitulo" styleClass="encabezado-detalle" wrapText="true"/>
+                <Label fx:id="lblDatos" styleClass="subtitulo"/>
+                <Label fx:id="lblGeneros" styleClass="subtitulo" wrapText="true"/>
+                <Label fx:id="lblSinopsis" wrapText="true"/>
+                <Label fx:id="lblEstado" style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblMensaje" wrapText="true"/>
+                <HBox spacing="10">
+                    <Button fx:id="btnVerFunciones" text="Ver funciones y comprar" styleClass="boton-primario"
+                            onAction="#verFunciones" visible="false" managed="false"/>
+                    <Button fx:id="btnImportar" text="Importar a la cartelera" styleClass="boton-primario"
+                            onAction="#importar" visible="false" managed="false"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

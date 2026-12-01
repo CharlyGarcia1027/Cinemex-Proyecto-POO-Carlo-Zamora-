@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mx.cinemex.controlador.AdminPeliculasController">
+    <padding>
+        <Insets top="12" right="0" bottom="0" left="0"/>
+    </padding>
+
+    <VBox spacing="8" HBox.hgrow="ALWAYS">
+        <Label text="Para agregar películas, ábrelas en el Catálogo TMDB y pulsa «Importar a la cartelera»."
+               styleClass="subtitulo" wrapText="true"/>
+        <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTmdb" text="ID TMDB" prefWidth="80"/>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="240"/>
+                <TableColumn fx:id="colDuracion" text="Min." prefWidth="60"/>
+                <TableColumn fx:id="colClasificacion" text="Clasif." prefWidth="70"/>
+                <TableColumn fx:id="colDisponible" text="Disponible" prefWidth="90"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <VBox spacing="6" prefWidth="330" minWidth="330" styleClass="panel">
+        <Label text="Datos de la película" style="-fx-font-weight: bold;"/>
+        <Label text="Nombre"/>
+        <TextField fx:id="txtNombre"/>
+        <Label text="Duración (minutos)"/>
+        <TextField fx:id="txtDuracion"/>
+        <Label text="Clasificación"/>
+        <TextField fx:id="txtClasificacion"/>
+        <Label text="Género(s)"/>
+        <TextField fx:id="txtGenero"/>
+        <Label text="Sinopsis"/>
+        <TextArea fx:id="txtSinopsis" wrapText="true" prefRowCount="5"/>
+        <CheckBox fx:id="chkDisponible" text="Disponible en la cartelera"/>
+        <Label fx:id="lblMensaje" wrapText="true"/>
+        <HBox spacing="8">
+            <Button fx:id="btnGuardar" text="Guardar cambios" styleClass="boton-primario" onAction="#guardar" disable="true"/>
+            <Button fx:id="btnDesactivar" text="Desactivar" styleClass="boton-secundario" onAction="#desactivar" disable="true"/>
+        </HBox>
+        <HBox spacing="8">
+            <Button fx:id="btnEliminar" text="Eliminar" styleClass="boton-secundario" onAction="#eliminar" disable="true"/>
+            <Button text="Ir al catálogo TMDB" styleClass="boton-secundario" onAction="#irCatalogo"/>
+        </HBox>
+    </VBox>
+</HBox>
